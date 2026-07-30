@@ -506,7 +506,7 @@
   </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbweFSQ9CPnEd-Qu1T9w8neYe5Mo1FIqEBDvY-5Xqte-E3uUuMwabiXW-iZGqshmocZ7bw/exec"; 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx32CBnMUOV07pCUb3nidpQAiGuEMw7HXpVfyQiR4qt9168vHdyNFCopmqOy1qzpdxtdQ/exec"; 
 
     let globalData = { crews: [], branches: [], treatments: [], pelanggan: [], faktur: [], stats: {} };
     let batchItems = [];
@@ -567,28 +567,32 @@
           dashFilterCrew.innerHTML = '<option value="">-- SEMUA CREW --</option>';
           crmFilterBranch.innerHTML = '<option value="">-- SEMUA BRANCH --</option>';
 
-          // Populate Branches
-          if(res.branches) {
+          // Render Dropdown Branch secara presisi
+          if (Array.isArray(res.branches)) {
             res.branches.forEach(b => {
-              if(b) {
-                branchSelect.innerHTML += `<option value="${b}">${b}</option>`;
-                dashFilterBranch.innerHTML += `<option value="${b}">${b}</option>`;
-                crmFilterBranch.innerHTML += `<option value="${b}">${b}</option>`;
+              if (b && String(b).trim() !== '') {
+                const val = String(b).trim();
+                branchSelect.innerHTML += `<option value="${val}">${val}</option>`;
+                dashFilterBranch.innerHTML += `<option value="${val}">${val}</option>`;
+                crmFilterBranch.innerHTML += `<option value="${val}">${val}</option>`;
               }
             });
           }
 
-          // Populate Crews
-          if(res.crews) {
+          // Render Dropdown Crew
+          if (Array.isArray(res.crews)) {
             res.crews.forEach(c => { 
-              crewSelect.innerHTML += `<option value="${c}">${c}</option>`; 
-              dashFilterCrew.innerHTML += `<option value="${c}">${c}</option>`; 
+              if (c && String(c).trim() !== '') {
+                const val = String(c).trim();
+                crewSelect.innerHTML += `<option value="${val}">${val}</option>`; 
+                dashFilterCrew.innerHTML += `<option value="${val}">${val}</option>`; 
+              }
             });
           }
 
-          document.getElementById('dash-total-cust').innerText = res.stats.totalPelanggan;
-          document.getElementById('dash-total-faktur').innerText = res.stats.totalFaktur;
-          document.getElementById('dash-total-omset').innerText = 'Rp ' + Number(res.stats.totalOmset).toLocaleString('id-ID');
+          document.getElementById('dash-total-cust').innerText = res.stats.totalPelanggan || 0;
+          document.getElementById('dash-total-faktur').innerText = res.stats.totalFaktur || 0;
+          document.getElementById('dash-total-omset').innerText = 'Rp ' + Number(res.stats.totalOmset || 0).toLocaleString('id-ID');
 
           renderFakturTable(globalData.faktur);
           renderCustomerTrackingTable();
@@ -837,14 +841,14 @@
     function filterFakturTable() {
       const startDate = document.getElementById('dash-start-date').value;
       const endDate = document.getElementById('dash-end-date').value;
-      const selectedBranch = document.getElementById('dash-filter-branch').value.toLowerCase();
-      const selectedCrew = document.getElementById('dash-filter-crew').value.toLowerCase();
-      const q = document.getElementById('dash-search-faktur').value.toLowerCase();
+      const selectedBranch = document.getElementById('dash-filter-branch').value.toLowerCase().trim();
+      const selectedCrew = document.getElementById('dash-filter-crew').value.toLowerCase().trim();
+      const q = document.getElementById('dash-search-faktur').value.toLowerCase().trim();
 
       const filtered = globalData.faktur.filter(f => {
         const matchedCust = globalData.pelanggan.find(p => p.nama.toLowerCase() === f.nama.toLowerCase());
-        const branch = (matchedCust ? (matchedCust.branch || '') : '').toLowerCase();
-        const crew = (f.crew || (matchedCust ? matchedCust.crew : '')).toLowerCase();
+        const branch = (matchedCust ? (matchedCust.branch || '') : '').toLowerCase().trim();
+        const crew = (f.crew || (matchedCust ? matchedCust.crew : '')).toLowerCase().trim();
         const tanggal = matchedCust ? matchedCust.tanggalMasuk : '';
 
         if (startDate && tanggal < startDate) return false;
@@ -895,9 +899,9 @@
 
       const startDate = document.getElementById('crm-start-date').value;
       const endDate = document.getElementById('crm-end-date').value;
-      const selectedBranch = document.getElementById('crm-filter-branch').value.toLowerCase();
+      const selectedBranch = document.getElementById('crm-filter-branch').value.toLowerCase().trim();
       const filter2Weeks = document.getElementById('crm-filter-2weeks').checked;
-      const qNama = document.getElementById('crm-search-nama').value.toLowerCase();
+      const qNama = document.getElementById('crm-search-nama').value.toLowerCase().trim();
 
       const today = new Date();
       const fourteenDaysAgo = new Date();
@@ -905,7 +909,7 @@
 
       const filtered = globalData.pelanggan.filter(c => {
         const tgl = c.tanggalMasuk;
-        const branch = (c.branch || '').toLowerCase();
+        const branch = (c.branch || '').toLowerCase().trim();
 
         if (startDate && tgl < startDate) return false;
         if (endDate && tgl > endDate) return false;
