@@ -112,13 +112,12 @@
   <header class="bg-black/90 backdrop-blur-md border-b border-zinc-900 sticky top-0 z-50">
     <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
       <div class="flex items-center gap-3">
-        <!-- LOGO WEB DARI GOOGLE DRIVE ID: 1hQd6NtA9iSxbIc0W3JihBrvMHKX8GXY2 -->
         <div class="w-14 h-14 overflow-hidden rounded flex items-center justify-center bg-black/50 border border-zinc-800">
           <img src="https://lh3.googleusercontent.com/d/1hQd6NtA9iSxbIc0W3JihBrvMHKX8GXY2" alt="SHOELUSI Logo" class="w-full h-full object-contain">
         </div>
         <div>
           <h1 class="font-black text-base tracking-widest text-white uppercase flex items-center gap-2">
-            SHOE.LUSI</span>
+            SHOE.LUSI
           </h1>
           <p class="text-[10px] text-zinc-400 tracking-wider">THE BEST FOR YOUR SHOES</p>
         </div>
@@ -157,7 +156,15 @@
           </div>
 
           <form id="form-customer" onsubmit="handleCustomerSubmit(event)" class="space-y-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            
+            <!-- BRANCH DITARUH DI POSISI PADA FORM PALING AWAL SEBELUM NAMA -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">BRANCH</label>
+                <select id="cust-branch" required class="w-full poster-input rounded-lg p-3 text-xs uppercase font-bold">
+                  <option value="">-- PILIH BRANCH --</option>
+                </select>
+              </div>
               <div>
                 <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">CREW</label>
                 <select id="cust-crew" required class="w-full poster-input rounded-lg p-3 text-xs uppercase font-bold">
@@ -170,6 +177,7 @@
               </div>
             </div>
 
+            <!-- NAMA CUSTOMER -->
             <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
               <div>
                 <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">NAMA CUSTOMER</label>
@@ -239,6 +247,8 @@
 
           <div class="space-y-2.5 text-xs bg-black/60 p-4 rounded-lg border border-zinc-800 font-mono">
             <div class="flex justify-between"><span class="text-zinc-500">ID CUST:</span> <span id="inv-cust-id" class="font-bold glow-cyan-text">-</span></div>
+            <!-- TAMBAHAN INFORMASI BRANCH PADA DATA CUSTOMER -->
+            <div class="flex justify-between"><span class="text-zinc-500">BRANCH:</span> <span id="inv-branch" class="font-bold text-rose-400">-</span></div>
             <div class="flex justify-between"><span class="text-zinc-500">CREW:</span> <span id="inv-crew" class="font-bold text-white">-</span></div>
             <div class="flex justify-between"><span class="text-zinc-500">TGL MASUK:</span> <span id="inv-tgl" class="font-bold text-white">-</span></div>
             <div class="flex justify-between"><span class="text-zinc-500">KONTAK:</span> <span id="inv-kontak" class="font-bold text-white">-</span></div>
@@ -349,8 +359,8 @@
         <div class="border-b border-zinc-800 pb-3">
           <h3 class="text-xs font-black text-white uppercase tracking-widest mb-3">INVOICE</h3>
           
-          <!-- SUSUNAN FILTER BARU: Rentang Tanggal, 2. Crew, 3. Nama Customer -->
-          <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+          <!-- FILTER BRANCH SEBELUM CREW -->
+          <div class="grid grid-cols-1 md:grid-cols-5 gap-3">
             <div>
               <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AWAL</label>
               <input type="date" id="dash-start-date" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold">
@@ -358,6 +368,12 @@
             <div>
               <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AKHIR</label>
               <input type="date" id="dash-end-date" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">BRANCH</label>
+              <select id="dash-filter-branch" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold uppercase">
+                <option value="">-- SEMUA BRANCH --</option>
+              </select>
             </div>
             <div>
               <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CREW</label>
@@ -378,8 +394,9 @@
               <tr>
                 <th class="p-3">No. Faktur</th>
                 <th class="p-3">Tanggal Invoice</th>
-                <th class="p-3">Customer</th>
+                <th class="p-3">Branch</th> <!-- KOLOM BRANCH SEBELUM CREW -->
                 <th class="p-3">Crew</th>
+                <th class="p-3">Customer</th>
                 <th class="p-3">Sepatu</th>
                 <th class="p-3">Treatment</th>
                 <th class="p-3 text-right">Total</th>
@@ -387,7 +404,7 @@
               </tr>
             </thead>
             <tbody id="tbl-faktur-body" class="divide-y divide-zinc-900 font-mono">
-              <tr><td colspan="8" class="p-4 text-center text-zinc-600">Loading Data Faktur...</td></tr>
+              <tr><td colspan="9" class="p-4 text-center text-zinc-600">Loading Data Faktur...</td></tr>
             </tbody>
           </table>
         </div>
@@ -402,15 +419,16 @@
               <tr>
                 <th class="p-3">ID Cust</th>
                 <th class="p-3">Tanggal</th>
+                <th class="p-3">Branch</th> <!-- KOLOM BRANCH SEBELUM CREW -->
+                <th class="p-3">Crew</th>
                 <th class="p-3">Nama</th>
                 <th class="p-3">Kontak</th>
                 <th class="p-3">Sepatu</th>
-                <th class="p-3">Crew</th>
                 <th class="p-3 text-center">Foto Drive</th>
               </tr>
             </thead>
             <tbody id="tbl-cust-body" class="divide-y divide-zinc-900 font-mono">
-              <tr><td colspan="7" class="p-4 text-center text-zinc-600">Loading Data...</td></tr>
+              <tr><td colspan="8" class="p-4 text-center text-zinc-600">Loading Data...</td></tr>
             </tbody>
           </table>
         </div>
@@ -434,13 +452,26 @@
           </h2>
 
           <!-- FILTER CRM DASHBOARD -->
-          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded-lg">
+          <div class="grid grid-cols-1 md:grid-cols-4 gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded-lg">
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AWAL</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AWAL - AKHIR</label>
               <div class="flex gap-1">
                 <input type="date" id="crm-start-date" onchange="renderCRMTable()" class="w-1/2 poster-input rounded p-1.5 text-[10px]">
                 <input type="date" id="crm-end-date" onchange="renderCRMTable()" class="w-1/2 poster-input rounded p-1.5 text-[10px]">
               </div>
+            </div>
+
+            <!-- FILTER BRANCH SEBELUM NAMA -->
+            <div>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">BRANCH</label>
+              <select id="crm-filter-branch" onchange="renderCRMTable()" class="w-full poster-input rounded p-1.5 text-xs font-bold uppercase">
+                <option value="">-- SEMUA BRANCH --</option>
+              </select>
+            </div>
+
+            <div>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CUSTOMER</label>
+              <input type="text" id="crm-search-nama" oninput="renderCRMTable()" placeholder="Cari Nama..." class="w-full poster-input rounded p-1.5 text-xs font-bold uppercase">
             </div>
 
             <div class="flex items-center pt-3">
@@ -449,11 +480,6 @@
                 <span>> 2 WEEK </span>
               </label>
             </div>
-
-            <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CUSTOMER</label>
-              <input type="text" id="crm-search-nama" oninput="renderCRMTable()" placeholder="Cari Nama..." class="w-full poster-input rounded p-1.5 text-xs font-bold uppercase">
-            </div>
           </div>
 
           <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
@@ -461,6 +487,7 @@
               <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
                 <tr>
                   <th class="p-3">Tgl Masuk</th>
+                  <th class="p-3">Branch</th> <!-- KOLOM BRANCH SEBELUM NAMA -->
                   <th class="p-3">Pelanggan</th>
                   <th class="p-3">Kontak</th>
                   <th class="p-3">Sepatu</th>
@@ -468,7 +495,7 @@
                 </tr>
               </thead>
               <tbody id="tbl-crm-body" class="divide-y divide-zinc-900 font-mono">
-                <tr><td colspan="5" class="p-4 text-center text-zinc-600">Loading Data Pelanggan...</td></tr>
+                <tr><td colspan="6" class="p-4 text-center text-zinc-600">Loading Data Pelanggan...</td></tr>
               </tbody>
             </table>
           </div>
@@ -481,7 +508,7 @@
   <script>
     const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxHh0vzqzyaK3cq6zxEsbaq8DCCMzcf_d68W9LtjowtDyn5hKyqSwrZPc62EYPACvdmQ/exec"; 
 
-    let globalData = { crews: [], treatments: [], pelanggan: [], faktur: [], stats: {} };
+    let globalData = { crews: [], branches: [], treatments: [], pelanggan: [], faktur: [], stats: {} };
     let batchItems = [];
     let selectedCust = null;
     let base64Photo = "";
@@ -528,16 +555,36 @@
         if (res.status === 'success') {
           globalData = res;
           
+          const branchSelect = document.getElementById('cust-branch');
           const crewSelect = document.getElementById('cust-crew');
-          const filterCrewSelect = document.getElementById('dash-filter-crew');
+          const dashFilterBranch = document.getElementById('dash-filter-branch');
+          const dashFilterCrew = document.getElementById('dash-filter-crew');
+          const crmFilterBranch = document.getElementById('crm-filter-branch');
           
+          branchSelect.innerHTML = '<option value="">-- PILIH BRANCH --</option>';
           crewSelect.innerHTML = '<option value="">-- PILIH CREW --</option>';
-          filterCrewSelect.innerHTML = '<option value="">-- SEMUA CREW --</option>';
+          dashFilterBranch.innerHTML = '<option value="">-- SEMUA BRANCH --</option>';
+          dashFilterCrew.innerHTML = '<option value="">-- SEMUA CREW --</option>';
+          crmFilterBranch.innerHTML = '<option value="">-- SEMUA BRANCH --</option>';
 
-          res.crews.forEach(c => { 
-            crewSelect.innerHTML += `<option value="${c}">${c}</option>`; 
-            filterCrewSelect.innerHTML += `<option value="${c}">${c}</option>`; 
-          });
+          // Populate Branches
+          if(res.branches) {
+            res.branches.forEach(b => {
+              if(b) {
+                branchSelect.innerHTML += `<option value="${b}">${b}</option>`;
+                dashFilterBranch.innerHTML += `<option value="${b}">${b}</option>`;
+                crmFilterBranch.innerHTML += `<option value="${b}">${b}</option>`;
+              }
+            });
+          }
+
+          // Populate Crews
+          if(res.crews) {
+            res.crews.forEach(c => { 
+              crewSelect.innerHTML += `<option value="${c}">${c}</option>`; 
+              dashFilterCrew.innerHTML += `<option value="${c}">${c}</option>`; 
+            });
+          }
 
           document.getElementById('dash-total-cust').innerText = res.stats.totalPelanggan;
           document.getElementById('dash-total-faktur').innerText = res.stats.totalFaktur;
@@ -571,6 +618,7 @@
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN...`;
 
       const payload = {
+        branch: document.getElementById('cust-branch').value,
         crew: document.getElementById('cust-crew').value,
         tanggal: document.getElementById('cust-tanggal').value,
         nama: document.getElementById('cust-nama').value,
@@ -617,6 +665,7 @@
       selectedCust = p;
       document.getElementById('inv-cust-search').value = p.nama;
       document.getElementById('inv-cust-id').innerText = p.idPelanggan;
+      document.getElementById('inv-branch').innerText = p.branch || '-';
       document.getElementById('inv-crew').innerText = p.crew;
       document.getElementById('inv-tgl').innerText = p.tanggalMasuk;
       document.getElementById('inv-kontak').innerText = p.kontak;
@@ -720,7 +769,6 @@
       btn.disabled = true;
       btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> GENERATING INVOICE PDF...`;
 
-      // HARDCODE ID LOGO "15wuDRslmHoiHvqJpq072QAzv0ymt6kKq" DARI FORM KARENA INPUTAN TELAH DIHILANGKAN
       const payload = {
         customer: selectedCust,
         items: batchItems,
@@ -758,13 +806,13 @@
       const tbody = document.getElementById('tbl-faktur-body');
       tbody.innerHTML = "";
       if (!list || list.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-zinc-600">Belum ada data faktur</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="9" class="p-4 text-center text-zinc-600">Belum ada data faktur</td></tr>';
         return;
       }
 
       list.forEach(f => {
-        // Ambil crew & tanggal invoice dari p-data jika tidak melekat di f
         const matchedCust = globalData.pelanggan.find(p => p.nama.toLowerCase() === f.nama.toLowerCase());
+        const displayBranch = matchedCust ? (matchedCust.branch || '-') : '-';
         const displayCrew = f.crew || (matchedCust ? matchedCust.crew : '-');
         const displayTanggal = matchedCust ? matchedCust.tanggalMasuk : '-';
 
@@ -772,8 +820,9 @@
           <tr class="hover:bg-zinc-900/50">
             <td class="p-3 font-bold text-cyan-400">${f.fakturId}</td>
             <td class="p-3 text-zinc-300">${displayTanggal}</td>
-            <td class="p-3 font-bold text-white">${f.nama}</td>
+            <td class="p-3 text-cyan-400 font-bold">${displayBranch}</td>
             <td class="p-3 text-rose-400 font-bold">${displayCrew}</td>
+            <td class="p-3 font-bold text-white">${f.nama}</td>
             <td class="p-3">${f.brand || ''} ${f.type || ''} (${f.size || ''})</td>
             <td class="p-3">${f.treatment}</td>
             <td class="p-3 text-right font-bold text-rose-500">Rp ${Number(f.total).toLocaleString('id-ID')}</td>
@@ -788,22 +837,20 @@
     function filterFakturTable() {
       const startDate = document.getElementById('dash-start-date').value;
       const endDate = document.getElementById('dash-end-date').value;
+      const selectedBranch = document.getElementById('dash-filter-branch').value.toLowerCase();
       const selectedCrew = document.getElementById('dash-filter-crew').value.toLowerCase();
       const q = document.getElementById('dash-search-faktur').value.toLowerCase();
 
       const filtered = globalData.faktur.filter(f => {
         const matchedCust = globalData.pelanggan.find(p => p.nama.toLowerCase() === f.nama.toLowerCase());
+        const branch = (matchedCust ? (matchedCust.branch || '') : '').toLowerCase();
         const crew = (f.crew || (matchedCust ? matchedCust.crew : '')).toLowerCase();
         const tanggal = matchedCust ? matchedCust.tanggalMasuk : '';
 
-        // Filter 1: Rentang Tanggal
         if (startDate && tanggal < startDate) return false;
         if (endDate && tanggal > endDate) return false;
-
-        // Filter 2: Crew
+        if (selectedBranch && branch !== selectedBranch) return false;
         if (selectedCrew && crew !== selectedCrew) return false;
-
-        // Filter 3: Nama Customer
         if (q && !f.nama.toLowerCase().includes(q)) return false;
 
         return true;
@@ -816,7 +863,7 @@
       const tbody = document.getElementById('tbl-cust-body');
       tbody.innerHTML = "";
       if (globalData.pelanggan.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="8" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
         return;
       }
 
@@ -825,10 +872,11 @@
           <tr class="hover:bg-zinc-900/50">
             <td class="p-3 font-bold text-rose-500">${c.idPelanggan}</td>
             <td class="p-3">${c.tanggalMasuk}</td>
+            <td class="p-3 font-bold text-cyan-400">${c.branch || '-'}</td>
+            <td class="p-3">${c.crew}</td>
             <td class="p-3 font-bold">${c.nama}</td>
             <td class="p-3">${c.kontak}</td>
             <td class="p-3">${c.brand} ${c.type} (${c.size})</td>
-            <td class="p-3">${c.crew}</td>
             <td class="p-3 text-center">
               ${c.linkFoto ? `<a href="${c.linkFoto}" target="_blank" class="text-[10px] bg-zinc-800 hover:bg-rose-600 hover:text-white text-zinc-300 font-black px-2.5 py-1 rounded transition uppercase">Lihat Drive</a>` : '-'}
             </td>
@@ -841,12 +889,13 @@
       const tbody = document.getElementById('tbl-crm-body');
       tbody.innerHTML = "";
       if (!globalData.pelanggan || globalData.pelanggan.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
         return;
       }
 
       const startDate = document.getElementById('crm-start-date').value;
       const endDate = document.getElementById('crm-end-date').value;
+      const selectedBranch = document.getElementById('crm-filter-branch').value.toLowerCase();
       const filter2Weeks = document.getElementById('crm-filter-2weeks').checked;
       const qNama = document.getElementById('crm-search-nama').value.toLowerCase();
 
@@ -855,26 +904,25 @@
       fourteenDaysAgo.setDate(today.getDate() - 14);
 
       const filtered = globalData.pelanggan.filter(c => {
-        const tgl = c.tanggalMasuk; // Kolom C Sheet Data Pelanggan
+        const tgl = c.tanggalMasuk;
+        const branch = (c.branch || '').toLowerCase();
 
-        // Filter 1: Rentang Tanggal
         if (startDate && tgl < startDate) return false;
         if (endDate && tgl > endDate) return false;
+        if (selectedBranch && branch !== selectedBranch) return false;
 
-        // Filter 2: Periode > 2 Minggu dari Tanggal Invoice (Tanggal Masuk)
         if (filter2Weeks) {
           const cDate = new Date(tgl);
           if (isNaN(cDate.getTime()) || cDate >= fourteenDaysAgo) return false;
         }
 
-        // Filter 3: Nama Customer
         if (qNama && !c.nama.toLowerCase().includes(qNama)) return false;
 
         return true;
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-zinc-600">Tidak ada data sesuai filter</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="6" class="p-4 text-center text-zinc-600">Tidak ada data sesuai filter</td></tr>';
         return;
       }
 
@@ -882,6 +930,7 @@
         tbody.innerHTML += `
           <tr class="hover:bg-zinc-900/50">
             <td class="p-3 text-zinc-400">${c.tanggalMasuk}</td>
+            <td class="p-3 font-bold text-cyan-400">${c.branch || '-'}</td>
             <td class="p-3 font-bold text-white">${c.nama}</td>
             <td class="p-3">${c.kontak}</td>
             <td class="p-3">${c.brand} ${c.type}</td>
@@ -904,9 +953,6 @@
       let cleanNum = kontak.replace(/[^0-9]/g, '');
       if (cleanNum.startsWith('0')) cleanNum = '62' + cleanNum.slice(1);
 
-      // DULU: window.open(`https://web.whatsapp.com/send?phone=${cleanNum}&text=${encodeURIComponent(tpl)}`, '_blank');
-
-      // SEKARANG (Ganti baris URL ini supaya langsung terdirect ke room chat):
       window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(tpl)}`, '_blank');
     }
   </script>
