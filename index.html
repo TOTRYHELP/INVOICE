@@ -904,7 +904,10 @@
       let cleanNum = kontak.replace(/[^0-9]/g, '');
       if (cleanNum.startsWith('0')) cleanNum = '62' + cleanNum.slice(1);
 
-      window.open(`https://web.whatsapp.com/send?phone=${cleanNum}&text=${encodeURIComponent(tpl)}`, '_blank');
+      // DULU: window.open(`https://web.whatsapp.com/send?phone=${cleanNum}&text=${encodeURIComponent(tpl)}`, '_blank');
+
+      // SEKARANG (Ganti baris URL ini supaya langsung terdirect ke room chat):
+      window.open(`https://wa.me/${cleanNum}?text=${encodeURIComponent(tpl)}`, '_blank');
     }
   </script>
 </body>
