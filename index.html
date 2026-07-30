@@ -151,7 +151,7 @@
         <div class="lg:col-span-2 poster-card p-6 rounded-xl">
           <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-6">
             <h2 class="text-xs font-black text-white uppercase tracking-widest flex items-center gap-2">
-              <i class="fa-solid fa-address-card text-rose-500"></i> 1. DATA CUSTOMER
+              <i class="fa-solid fa-address-card text-rose-500"></i> DATA CUSTOMER
             </h2>
             <span class="text-[9px] font-mono text-cyan-400 border border-cyan-900 bg-cyan-950/50 px-2 py-0.5 rounded">REGISTRATION</span>
           </div>
@@ -347,26 +347,26 @@
       <!-- FILTERING & TABEL DATA INVOICE DASHBOARD -->
       <div class="poster-card p-6 rounded-xl space-y-4">
         <div class="border-b border-zinc-800 pb-3">
-          <h3 class="text-xs font-black text-white uppercase tracking-widest mb-3">FILTER DASHBOARD INVOICE</h3>
+          <h3 class="text-xs font-black text-white uppercase tracking-widest mb-3">INVOICE</h3>
           
-          <!-- SUSUNAN FILTER BARU: 1. Rentang Tanggal, 2. Crew, 3. Nama Customer -->
+          <!-- SUSUNAN FILTER BARU: Rentang Tanggal, 2. Crew, 3. Nama Customer -->
           <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">1. DARI TANGGAL</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AWAL</label>
               <input type="date" id="dash-start-date" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold">
             </div>
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">SAMPAI TANGGAL</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AKHIR</label>
               <input type="date" id="dash-end-date" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold">
             </div>
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">2. FILTER CREW</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CREW</label>
               <select id="dash-filter-crew" onchange="filterFakturTable()" class="w-full poster-input rounded-lg p-2 text-xs font-bold uppercase">
                 <option value="">-- SEMUA CREW --</option>
               </select>
             </div>
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">3. NAMA CUSTOMER</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CUSTOMER</label>
               <input type="text" id="dash-search-faktur" oninput="filterFakturTable()" placeholder="🔍 Cari Nama..." class="w-full poster-input rounded-lg p-2 text-xs font-bold uppercase">
             </div>
           </div>
@@ -395,7 +395,7 @@
 
       <!-- TABEL DATA PELANGGAN UNTUK TRACKING -->
       <div class="poster-card p-6 rounded-xl space-y-4">
-        <h3 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3">TABEL TRACKING DATA PELANGGAN</h3>
+        <h3 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3">DATA CUSTOMER</h3>
         <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
           <table class="w-full text-left text-xs">
             <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
@@ -430,13 +430,13 @@
 
         <div class="lg:col-span-2 poster-card p-6 rounded-xl space-y-4">
           <h2 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3 flex items-center gap-2">
-            <i class="fa-solid fa-paper-plane text-rose-500"></i> MAILING CRM DATA PELANGGAN
+            <i class="fa-solid fa-paper-plane text-rose-500"></i> CRM DATA CUSTOMER
           </h2>
 
           <!-- FILTER CRM DASHBOARD -->
           <div class="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-zinc-950 border border-zinc-800 rounded-lg">
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">1. RENTANG TANGGAL (MASUK)</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">AWAL</label>
               <div class="flex gap-1">
                 <input type="date" id="crm-start-date" onchange="renderCRMTable()" class="w-1/2 poster-input rounded p-1.5 text-[10px]">
                 <input type="date" id="crm-end-date" onchange="renderCRMTable()" class="w-1/2 poster-input rounded p-1.5 text-[10px]">
@@ -446,12 +446,12 @@
             <div class="flex items-center pt-3">
               <label class="cursor-pointer flex items-center gap-2 text-xs font-bold text-rose-400">
                 <input type="checkbox" id="crm-filter-2weeks" onchange="renderCRMTable()" class="w-4 h-4 accent-rose-600 rounded">
-                <span>2. > 2 MINGGU DARI TANGGAL INVOICE</span>
+                <span>> 2 WEEK </span>
               </label>
             </div>
 
             <div>
-              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">3. NAMA CUSTOMER</label>
+              <label class="block text-[9px] text-zinc-400 font-bold uppercase tracking-widest mb-1">CUSTOMER</label>
               <input type="text" id="crm-search-nama" oninput="renderCRMTable()" placeholder="Cari Nama..." class="w-full poster-input rounded p-1.5 text-xs font-bold uppercase">
             </div>
           </div>
@@ -464,7 +464,7 @@
                   <th class="p-3">Pelanggan</th>
                   <th class="p-3">Kontak</th>
                   <th class="p-3">Sepatu</th>
-                  <th class="p-3 text-center">Aksi WA Web</th>
+                  <th class="p-3 text-center">ACTION</th>
                 </tr>
               </thead>
               <tbody id="tbl-crm-body" class="divide-y divide-zinc-900 font-mono">
