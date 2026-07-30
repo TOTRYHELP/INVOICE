@@ -350,6 +350,35 @@
         </div>
       </div>
 
+      <!-- TABEL DATA FAKTUR DENGAN FILTER PENCARIAN NAMA -->
+      <div class="poster-card p-6 rounded-xl space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-4 border-b border-zinc-800 pb-3">
+          <h3 class="text-xs font-black text-white uppercase tracking-widest">TABEL DATA FAKTUR & NOTA DRIVE</h3>
+          <div class="w-full md:w-72">
+            <input type="text" id="dash-search-faktur" oninput="filterFakturTable()" placeholder="🔍 Cari Nama Customer..." class="w-full poster-input rounded-lg p-2.5 text-xs font-bold uppercase">
+          </div>
+        </div>
+        
+        <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
+              <tr>
+                <th class="p-3">No. Faktur</th>
+                <th class="p-3">Customer</th>
+                <th class="p-3">Sepatu</th>
+                <th class="p-3">Treatment</th>
+                <th class="p-3 text-right">Total</th>
+                <th class="p-3">Crew</th>
+                <th class="p-3 text-center">Link Nota Drive</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-faktur-body" class="divide-y divide-zinc-900 font-mono">
+              <tr><td colspan="7" class="p-4 text-center text-zinc-600">Loading Data Faktur...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
       <!-- TABEL DATA PELANGGAN UNTUK TRACKING -->
       <div class="poster-card p-6 rounded-xl space-y-4">
         <h3 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3">TABEL TRACKING DATA PELANGGAN</h3>
@@ -411,9 +440,9 @@
   </main>
 
   <script>
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr-lhf3U71zERXAFl2BtIncRtadHqL3ysawisLZWDHJwWgX50K1DGn6Ejtn1QBHKlhCQ/exec"; 
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyxHh0vzqzyaK3cq6zxEsbaq8DCCMzcf_d68W9LtjowtDyn5hKyqSwrZPc62EYPACvdmQ/exec"; 
 
-    let globalData = { crews: [], treatments: [], pelanggan: [], stats: {} };
+    let globalData = { crews: [], treatments: [], pelanggan: [], faktur: [], stats: {} };
     let batchItems = [];
     let selectedCust = null;
     let base64Photo = "";
@@ -468,6 +497,7 @@
           document.getElementById('dash-total-faktur').innerText = res.stats.totalFaktur;
           document.getElementById('dash-total-omset').innerText = 'Rp ' + Number(res.stats.totalOmset).toLocaleString('id-ID');
 
+          renderFakturTable(globalData.faktur);
           renderCustomerTrackingTable();
           renderCRMTable();
         }
@@ -656,15 +686,15 @@
         if (res.status === 'success') {
           alert(`Faktur ${res.fakturId} Berhasil Dibuat! PDF Akan Diunduh Secara Otomatis.`);
           
+          // Membuka PDF di Tab Baru & Menjalankan Auto-Download Langsung
           window.open(res.pdfUrl, '_blank');
           
-          const downloadAnchor = document.createElement('a');
-          downloadAnchor.href = res.pdfDownloadUrl;
-          downloadAnchor.target = '_blank';
-          downloadAnchor.download = `INVOICE_${res.fakturId}.pdf`;
-          document.body.appendChild(downloadAnchor);
-          downloadAnchor.click();
-          document.body.removeChild(downloadAnchor);
+          const a = document.createElement('a');
+          a.href = res.pdfDownloadUrl;
+          a.target = '_blank';
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
 
           batchItems = [];
           renderBatchTable();
@@ -676,6 +706,37 @@
 
       btn.disabled = false;
       btn.innerHTML = `<i class="fa-solid fa-print"></i> SIMPAN, GENERATE & AUTO DOWNLOAD PDF`;
+    }
+
+    function renderFakturTable(list) {
+      const tbody = document.getElementById('tbl-faktur-body');
+      tbody.innerHTML = "";
+      if (!list || list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-zinc-600">Belum ada data faktur</td></tr>';
+        return;
+      }
+
+      list.forEach(f => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-zinc-900/50">
+            <td class="p-3 font-bold text-cyan-400">${f.fakturId}</td>
+            <td class="p-3 font-bold text-white">${f.nama}</td>
+            <td class="p-3">${f.brand} ${f.type} (${f.size})</td>
+            <td class="p-3">${f.treatment}</td>
+            <td class="p-3 text-right font-bold text-rose-500">Rp ${Number(f.total).toLocaleString('id-ID')}</td>
+            <td class="p-3">${f.crew}</td>
+            <td class="p-3 text-center">
+              ${f.linkNota ? `<a href="${f.linkNota}" target="_blank" class="text-[10px] bg-rose-950 hover:bg-rose-600 border border-rose-800 text-rose-300 hover:text-white font-black px-2.5 py-1 rounded transition uppercase">Lihat Nota</a>` : '-'}
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function filterFakturTable() {
+      const q = document.getElementById('dash-search-faktur').value.toLowerCase();
+      const filtered = globalData.faktur.filter(f => f.nama.toLowerCase().includes(q));
+      renderFakturTable(filtered);
     }
 
     function renderCustomerTrackingTable() {
