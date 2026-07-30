@@ -3,300 +3,740 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Kasir Monochrome System</title>
+  <title>ROCK WASH - Modern Streetwear Management</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700;900&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #0d0d0d;
-      --card-bg: #161616;
-      --border: #333333;
-      --text: #e5e5e5;
-      --text-muted: #888888;
-      --accent: #ffffff;
+      --bg-dark: #050505;
+      --card-bg: #0d0d0f;
+      --accent-red: #FF2A5F;
+      --accent-cyan: #00F0FF;
+      --border-color: #1f1f24;
     }
 
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', Inter, sans-serif; }
-    body { background-color: var(--bg); color: var(--text); padding: 20px; }
+    body { 
+      background-color: var(--bg-dark); 
+      color: #f5f5f5; 
+      font-family: 'Space Grotesk', 'Segoe UI', sans-serif;
+    }
 
-    .container { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
-    @media (max-width: 900px) { .container { grid-template-columns: 1fr; } }
+    h1, h2, h3, .font-poster {
+      font-family: 'Montserrat', sans-serif;
+    }
 
-    .card { background-color: var(--card-bg); border: 1px solid var(--border); padding: 20px; border-radius: 6px; }
-    h2 { font-size: 1.2rem; letter-spacing: 1px; text-transform: uppercase; margin-bottom: 15px; border-bottom: 1px solid var(--border); padding-bottom: 8px; }
+    /* Poster Card Style with Neon & Angled Accents */
+    .poster-card { 
+      background-color: var(--card-bg); 
+      border: 1px solid var(--border-color);
+      position: relative;
+    }
 
-    .form-group { margin-bottom: 12px; position: relative; }
-    label { display: block; font-size: 0.8rem; color: var(--text-muted); margin-bottom: 4px; text-transform: uppercase; }
-    input, select { width: 100%; padding: 10px; background: #000; border: 1px solid var(--border); color: #fff; border-radius: 4px; font-size: 0.9rem; }
-    input:focus, select:focus { outline: none; border-color: var(--accent); }
+    .poster-card::before {
+      content: '';
+      position: absolute;
+      top: -1px;
+      left: 15px;
+      right: 15px;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--accent-red), transparent);
+    }
 
-    /* Autocomplete Suggestions */
-    .suggestions { position: absolute; top: 100%; left: 0; right: 0; background: #1a1a1a; border: 1px solid var(--border); max-height: 150px; overflow-y: auto; z-index: 10; display: none; }
-    .suggestions div { padding: 10px; cursor: pointer; font-size: 0.85rem; border-bottom: 1px solid #222; }
-    .suggestions div:hover { background: #333; }
+    .poster-input { 
+      background-color: #121216; 
+      border: 1px solid #282830; 
+      color: #ffffff; 
+      transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    }
 
-    /* Spotlight Photo */
-    .spotlight { width: 100%; height: 200px; border: 1px dashed var(--border); display: flex; align-items: center; justify-content: center; overflow: hidden; margin-top: 10px; border-radius: 4px; background: #000; }
-    .spotlight img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .poster-input:focus { 
+      border-color: var(--accent-red); 
+      outline: none; 
+      box-shadow: 0 0 12px rgba(255, 42, 95, 0.25);
+    }
 
-    /* Table temporary */
-    table { width: 100%; border-collapse: collapse; margin-top: 15px; font-size: 0.85rem; }
-    th, td { border: 1px solid var(--border); padding: 8px; text-align: left; }
-    th { background: #000; color: var(--text-muted); text-transform: uppercase; }
+    /* Tab Buttons with Glow Effects */
+    .tab-btn {
+      transition: all 0.3s ease;
+      letter-spacing: 1.5px;
+    }
 
-    .btn { display: inline-block; width: 100%; padding: 12px; background: var(--accent); color: #000; font-weight: bold; border: none; cursor: pointer; text-transform: uppercase; border-radius: 4px; transition: 0.2s; margin-top: 10px; }
-    .btn:hover { background: #ccc; }
-    .btn-del { background: #333; color: #fff; border: none; padding: 4px 8px; cursor: pointer; border-radius: 2px; }
+    .tab-btn.active {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      box-shadow: 0 0 15px rgba(255, 42, 95, 0.4);
+    }
 
-    .full-width { grid-column: 1 / -1; }
-    .totals { text-align: right; margin-top: 15px; font-size: 1rem; }
-    .totals div { margin-bottom: 5px; }
+    .glow-cyan-text {
+      color: var(--accent-cyan);
+      text-shadow: 0 0 8px rgba(0, 240, 255, 0.4);
+    }
+
+    .glow-red-text {
+      color: var(--accent-red);
+      text-shadow: 0 0 8px rgba(255, 42, 95, 0.4);
+    }
+
+    /* Autocomplete Dropdown Custom Style */
+    .suggestions-box {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: #141418;
+      border: 1px solid var(--accent-red);
+      max-height: 200px;
+      overflow-y: auto;
+      z-index: 50;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.8);
+    }
+
+    .suggestions-box div {
+      padding: 12px 14px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      border-bottom: 1px solid #222228;
+    }
+
+    .suggestions-box div:hover {
+      background-color: var(--accent-red);
+      color: #ffffff;
+      font-weight: bold;
+    }
   </style>
 </head>
-<body>
+<body class="min-h-screen flex flex-col selection:bg-rose-600 selection:text-white">
 
-  <div class="container">
-    <!-- BAGIAN 1: CUSTOMER INFO & SPOTLIGHT -->
-    <div class="card">
-      <h2>1. Informasi Pelanggan</h2>
-      <div class="form-group">
-        <label>Ketik / Pilih Nama Pelanggan</label>
-        <input type="text" id="custNama" placeholder="Cari nama pelanggan..." autocomplete="off">
-        <div id="suggestBox" class="suggestions"></div>
-      </div>
-      
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div class="form-group"><label>Crew</label><input type="text" id="custCrew" readonly></div>
-        <div class="form-group"><label>Tanggal Masuk</label><input type="text" id="custTanggal" readonly></div>
-        <div class="form-group"><label>Kontak HP</label><input type="text" id="custKontak" readonly></div>
-        <div class="form-group"><label>Brand</label><input type="text" id="custBrand" readonly></div>
-        <div class="form-group"><label>Type</label><input type="text" id="custType" readonly></div>
-        <div class="form-group"><label>Size</label><input type="text" id="custSize" readonly></div>
-      </div>
-
-      <div class="form-group">
-        <label>Spotlight Photo</label>
-        <div class="spotlight" id="spotlightBox">
-          <span style="color: var(--text-muted);">Tidak Ada Foto</span>
+  <!-- TOP HEADER NAV -->
+  <header class="bg-black/90 backdrop-blur-md border-b border-zinc-900 sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-wrap items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 bg-gradient-to-br from-rose-500 to-red-600 text-white font-black text-xl flex items-center justify-center rounded shadow-[0_0_15px_rgba(255,42,95,0.5)]">
+          RW
+        </div>
+        <div>
+          <h1 class="font-black text-base tracking-widest text-white uppercase flex items-center gap-2">
+            ROCK WASH <span class="text-[9px] bg-rose-950 text-rose-400 border border-rose-800 px-1.5 py-0.5 rounded font-mono">v2.0 MODERN</span>
+          </h1>
+          <p class="text-[10px] text-zinc-400 tracking-wider">PREMIUM SHOES & LEATHER CARE</p>
         </div>
       </div>
+
+      <!-- SPA TAB NAVIGATION -->
+      <nav class="flex flex-wrap gap-1.5 bg-zinc-950 p-1.5 rounded-lg border border-zinc-800">
+        <button onclick="switchTab('customer')" id="tab-customer" class="tab-btn active px-4 py-2 rounded text-xs font-black flex items-center gap-2">
+          <i class="fa-solid fa-user-plus"></i> CUSTOMER
+        </button>
+        <button onclick="switchTab('invoice')" id="tab-invoice" class="tab-btn px-4 py-2 rounded text-xs font-black text-zinc-400 hover:text-white flex items-center gap-2">
+          <i class="fa-solid fa-file-invoice-dollar"></i> INVOICE
+        </button>
+        <button onclick="switchTab('dashboard')" id="tab-dashboard" class="tab-btn px-4 py-2 rounded text-xs font-black text-zinc-400 hover:text-white flex items-center gap-2">
+          <i class="fa-solid fa-chart-line"></i> DASHBOARD
+        </button>
+        <button onclick="switchTab('crm')" id="tab-crm" class="tab-btn px-4 py-2 rounded text-xs font-black text-zinc-400 hover:text-white flex items-center gap-2">
+          <i class="fa-brands fa-whatsapp"></i> CRM WA
+        </button>
+      </nav>
     </div>
+  </header>
 
-    <!-- BAGIAN 2: INPUT ITEM & TEMPORARY TABLE -->
-    <div class="card">
-      <h2>2. Input Treatment / Item</h2>
-      <div class="form-group">
-        <label>Treatment (Filter / Suggest)</label>
-        <input type="text" id="itemTreatment" placeholder="Cari treatment..." autocomplete="off">
-        <div id="treatmentSuggestBox" class="suggestions"></div>
-      </div>
-      <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
-        <div class="form-group"><label>Harga (Rp)</label><input type="number" id="itemHarga" value="0"></div>
-        <div class="form-group"><label>Diskon Satuan (Rp)</label><input type="number" id="itemDiskon" value="0"></div>
-      </div>
-      <button class="btn" onclick="addItemToTable()">+ Tambah ke Tabel</button>
+  <!-- MAIN CONTAINER -->
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
 
-      <table>
-        <thead>
-          <tr>
-            <th>Treatment</th>
-            <th>Harga</th>
-            <th>Diskon</th>
-            <th>Total</th>
-            <th>Aksi</th>
-          </tr>
-        </thead>
-        <tbody id="tableBody"></tbody>
-      </table>
+    <!-- PAGE 1: CUSTOMER -->
+    <section id="page-customer" class="block">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="lg:col-span-2 poster-card p-6 rounded-xl">
+          <div class="flex items-center justify-between border-b border-zinc-800 pb-3 mb-6">
+            <h2 class="text-xs font-black text-white uppercase tracking-widest flex items-center gap-2">
+              <i class="fa-solid fa-address-card text-rose-500"></i> 1. FORM INPUT DATA PELANGGAN
+            </h2>
+            <span class="text-[9px] font-mono text-cyan-400 border border-cyan-900 bg-cyan-950/50 px-2 py-0.5 rounded">REGISTRATION</span>
+          </div>
 
-      <div class="totals">
-        <div class="form-group" style="width: 200px; margin-left: auto;">
-          <label>Diskon Tambahan (Akhir)</label>
-          <input type="number" id="diskonTambahan" value="0" oninput="calculateGrandTotal()">
+          <form id="form-customer" onsubmit="handleCustomerSubmit(event)" class="space-y-4">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">CREW / OPERATOR</label>
+                <select id="cust-crew" required class="w-full poster-input rounded-lg p-3 text-xs uppercase font-bold">
+                  <option value="">-- PILIH CREW --</option>
+                </select>
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">TANGGAL MASUK</label>
+                <input type="date" id="cust-tanggal" required class="w-full poster-input rounded-lg p-3 text-xs font-bold">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">NAMA PELANGGAN</label>
+                <input type="text" id="cust-nama" required placeholder="NAMA LENGKAP" class="w-full poster-input rounded-lg p-3 text-xs font-bold uppercase">
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">NOMOR WHATSAPP</label>
+                <input type="tel" id="cust-kontak" required placeholder="08XXXXXXXXXX" class="w-full poster-input rounded-lg p-3 text-xs font-bold">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">BRAND</label>
+                <input type="text" id="cust-brand" placeholder="NIKE / ADIDAS" class="w-full poster-input rounded-lg p-3 text-xs font-bold uppercase">
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">TYPE</label>
+                <input type="text" id="cust-type" placeholder="JORDAN / SAMBA" class="w-full poster-input rounded-lg p-3 text-xs font-bold uppercase">
+              </div>
+              <div>
+                <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">SIZE</label>
+                <input type="text" id="cust-size" placeholder="42" class="w-full poster-input rounded-lg p-3 text-xs font-bold uppercase">
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">UPLOAD FOTO SEPATU (GOOGLE DRIVE)</label>
+              <input type="file" id="cust-foto" accept="image/*" onchange="previewCustomerImage(event)" class="w-full poster-input rounded-lg p-2 text-xs file:mr-4 file:py-2 file:px-4 file:rounded file:border-0 file:bg-rose-600 file:text-white file:font-black file:uppercase file:cursor-pointer">
+            </div>
+
+            <button type="submit" id="btn-save-cust" class="w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black py-4 rounded-lg shadow-[0_0_20px_rgba(255,42,95,0.4)] transition uppercase tracking-widest text-xs flex justify-center items-center gap-2 mt-4">
+              <i class="fa-solid fa-floppy-disk"></i> SIMPAN DATA PELANGGAN
+            </button>
+          </form>
         </div>
-        <div><strong>Grand Total: Rp <span id="grandTotalText">0</span></strong></div>
+
+        <!-- SPOTLIGHT PREVIEW -->
+        <div class="poster-card p-6 rounded-xl flex flex-col items-center justify-between text-center">
+          <div class="w-full border-b border-zinc-800 pb-2 flex justify-between items-center">
+            <h3 class="text-xs font-black text-zinc-400 uppercase tracking-widest">SPOTLIGHT PREVIEW</h3>
+            <span class="w-2 h-2 rounded-full bg-cyan-400 animate-pulse"></span>
+          </div>
+          <div class="w-full aspect-square rounded-lg bg-black border border-zinc-800 overflow-hidden flex items-center justify-center relative my-4 group">
+            <img id="img-preview" src="https://via.placeholder.com/400x400/050505/333333?text=NO+IMAGE+PREVIEW" class="w-full h-full object-contain">
+          </div>
+          <p class="text-[10px] text-zinc-500 font-mono uppercase tracking-wider">*Drive API v2 Advanced Active</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 2: INVOICE -->
+    <section id="page-invoice" class="hidden">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        
+        <!-- BAGIAN 1: INFO CUSTOMER & DRIVE LOGO -->
+        <div class="poster-card p-6 rounded-xl space-y-5">
+          <h2 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-user-check text-rose-500"></i> BAGIAN 1: INFO CUSTOMER
+          </h2>
+
+          <div class="relative">
+            <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">CARI & PILIH PELANGGAN</label>
+            <input type="text" id="inv-cust-search" oninput="handleCustSearch()" autocomplete="off" placeholder="Ketik Nama Pelanggan..." class="w-full poster-input rounded-lg p-3 text-xs font-bold uppercase">
+            <div id="inv-cust-suggestions" class="suggestions-box rounded-lg hidden"></div>
+          </div>
+
+          <div class="space-y-2.5 text-xs bg-black/60 p-4 rounded-lg border border-zinc-800 font-mono">
+            <div class="flex justify-between"><span class="text-zinc-500">ID CUST:</span> <span id="inv-cust-id" class="font-bold glow-cyan-text">-</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">CREW:</span> <span id="inv-crew" class="font-bold text-white">-</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">TGL MASUK:</span> <span id="inv-tgl" class="font-bold text-white">-</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">KONTAK:</span> <span id="inv-kontak" class="font-bold text-white">-</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">ITEM:</span> <span id="inv-brand-type" class="font-bold text-white">-</span></div>
+            <div class="flex justify-between"><span class="text-zinc-500">SIZE:</span> <span id="inv-size" class="font-bold text-white">-</span></div>
+          </div>
+
+          <!-- INPUT ID LOGO DRIVE -->
+          <div class="border-t border-zinc-800 pt-4">
+            <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">ID LOGO GOOGLE DRIVE (OPSIONAL)</label>
+            <input type="text" id="inv-logo-id" placeholder="Contoh: 1A2b3C4d5E..." class="w-full poster-input rounded-lg p-2.5 text-xs font-mono">
+            <span class="text-[9px] text-zinc-500 mt-1 block">*ID Logo Publik Google Drive Anda</span>
+          </div>
+
+          <!-- SPOTLIGHT FOTO -->
+          <div class="border-t border-zinc-800 pt-4">
+            <span class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-2 text-center">SPOTLIGHT FOTO ITEM</span>
+            <div class="w-full aspect-square rounded-lg bg-black border border-zinc-800 overflow-hidden flex items-center justify-center">
+              <img id="inv-spotlight-img" src="https://via.placeholder.com/400x400/050505/333333?text=SPOTLIGHT+FOTO" class="w-full h-full object-contain">
+            </div>
+          </div>
+        </div>
+
+        <!-- BAGIAN 2: INPUT ITEM, PREVIEW, TABEL TEMPORARY & CETAK -->
+        <div class="lg:col-span-2 poster-card p-6 rounded-xl space-y-5">
+          <h2 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-list-check text-rose-500"></i> BAGIAN 2: INPUT ITEM & PREVIEW
+          </h2>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+            <div class="relative">
+              <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">TREATMENT</label>
+              <input type="text" id="inv-treatment" oninput="handleTreatmentSearch()" autocomplete="off" placeholder="Pilih / Ketik..." class="w-full poster-input rounded-lg p-2.5 text-xs font-bold">
+              <div id="inv-treatment-suggestions" class="suggestions-box rounded-lg hidden"></div>
+            </div>
+            <div>
+              <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">HARGA (RP)</label>
+              <input type="number" id="inv-harga" value="0" class="w-full poster-input rounded-lg p-2.5 text-xs font-bold">
+            </div>
+            <div>
+              <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">DISKON SATUAN (RP)</label>
+              <div class="flex gap-2">
+                <input type="number" id="inv-diskon-satuan" value="0" class="w-full poster-input rounded-lg p-2.5 text-xs font-bold">
+                <button type="button" onclick="addItemToBatch()" class="bg-rose-600 hover:bg-rose-500 text-white font-black px-4 rounded-lg text-xs uppercase shadow-[0_0_10px_rgba(255,42,95,0.4)]"><i class="fa-solid fa-plus"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <!-- TABEL TEMPORARY ITEM -->
+          <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
+                <tr>
+                  <th class="p-3">Treatment</th>
+                  <th class="p-3 text-right">Harga</th>
+                  <th class="p-3 text-right">Diskon Satuan</th>
+                  <th class="p-3 text-right">Total</th>
+                  <th class="p-3 text-center">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-batch-body" class="divide-y divide-zinc-900 font-mono">
+                <tr><td colspan="5" class="p-4 text-center text-zinc-600 uppercase">Belum Ada Item Ditambahkan</td></tr>
+              </tbody>
+            </table>
+          </div>
+
+          <!-- RINGKASAN TOTAL & CETAK -->
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-4 border-t border-zinc-800">
+            <div>
+              <label class="block text-[10px] text-zinc-400 font-bold uppercase tracking-widest mb-1.5">DISKON TAMBAHAN AKHIR (RP)</label>
+              <input type="number" id="inv-diskon-tambahan" oninput="calculateTotal()" value="0" class="w-full poster-input rounded-lg p-3 text-xs font-bold">
+            </div>
+            <div class="text-right flex flex-col justify-end">
+              <span class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">GRAND TOTAL</span>
+              <span id="lbl-total-akhir" class="text-3xl font-black glow-cyan-text font-mono">Rp 0</span>
+            </div>
+          </div>
+
+          <button onclick="submitInvoice()" id="btn-submit-inv" class="w-full bg-gradient-to-r from-rose-600 to-red-600 hover:from-rose-500 hover:to-red-500 text-white font-black py-4 rounded-lg shadow-[0_0_20px_rgba(255,42,95,0.4)] transition uppercase tracking-widest text-xs flex justify-center items-center gap-2 mt-4">
+            <i class="fa-solid fa-print"></i> SIMPAN, GENERATE & AUTO DOWNLOAD PDF
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- PAGE 3: DASHBOARD -->
+    <section id="page-dashboard" class="hidden space-y-6">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="poster-card p-6 rounded-xl flex items-center gap-4">
+          <div class="p-4 bg-rose-950 text-rose-500 border border-rose-800 font-black rounded-lg shadow-[0_0_15px_rgba(255,42,95,0.2)]"><i class="fa-solid fa-users text-2xl"></i></div>
+          <div>
+            <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">TOTAL PELANGGAN</p>
+            <h3 id="dash-total-cust" class="text-3xl font-black text-white font-mono">0</h3>
+          </div>
+        </div>
+        <div class="poster-card p-6 rounded-xl flex items-center gap-4">
+          <div class="p-4 bg-cyan-950 text-cyan-400 border border-cyan-800 font-black rounded-lg shadow-[0_0_15px_rgba(0,240,255,0.2)]"><i class="fa-solid fa-receipt text-2xl"></i></div>
+          <div>
+            <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">TOTAL FAKTUR</p>
+            <h3 id="dash-total-faktur" class="text-3xl font-black text-white font-mono">0</h3>
+          </div>
+        </div>
+        <div class="poster-card p-6 rounded-xl flex items-center gap-4">
+          <div class="p-4 bg-zinc-900 text-white border border-zinc-700 font-black rounded-lg"><i class="fa-solid fa-vault text-2xl"></i></div>
+          <div>
+            <p class="text-[10px] text-zinc-400 font-bold uppercase tracking-widest">TOTAL OMSET KINERJA</p>
+            <h3 id="dash-total-omset" class="text-3xl font-black glow-cyan-text font-mono">Rp 0</h3>
+          </div>
+        </div>
       </div>
 
-      <button class="btn" style="background:#fff; color:#000; margin-top:20px;" onclick="submitAndGeneratePDF()">Simpan & Cetak Faktur PDF</button>
-    </div>
-  </div>
+      <!-- TABEL DATA PELANGGAN UNTUK TRACKING -->
+      <div class="poster-card p-6 rounded-xl space-y-4">
+        <h3 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3">TABEL TRACKING DATA PELANGGAN</h3>
+        <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
+          <table class="w-full text-left text-xs">
+            <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
+              <tr>
+                <th class="p-3">ID Cust</th>
+                <th class="p-3">Tanggal</th>
+                <th class="p-3">Nama</th>
+                <th class="p-3">Kontak</th>
+                <th class="p-3">Sepatu</th>
+                <th class="p-3">Crew</th>
+                <th class="p-3 text-center">Foto Drive</th>
+              </tr>
+            </thead>
+            <tbody id="tbl-cust-body" class="divide-y divide-zinc-900 font-mono">
+              <tr><td colspan="7" class="p-4 text-center text-zinc-600">Loading Data...</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- PAGE 4: CRM WA -->
+    <section id="page-crm" class="hidden space-y-6">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div class="poster-card p-6 rounded-xl space-y-4">
+          <h2 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-sliders text-rose-500"></i> KUSTOMISASI PESAN
+          </h2>
+          <p class="text-[10px] text-zinc-400 font-mono">Variabel: <code class="glow-cyan-text">{NAMA}</code>, <code class="glow-cyan-text">{BRAND}</code>, <code class="glow-cyan-text">{TYPE}</code></p>
+          <textarea id="crm-template" rows="8" class="w-full poster-input rounded-lg p-3 text-xs font-mono">Halo {NAMA}, sepatu {BRAND} {TYPE} Anda sudah selesai dikerjakan di ROCK WASH! Silakan diambil ya. Terima kasih! 👟</textarea>
+        </div>
+
+        <div class="lg:col-span-2 poster-card p-6 rounded-xl space-y-4">
+          <h2 class="text-xs font-black text-white uppercase tracking-widest border-b border-zinc-800 pb-3 flex items-center gap-2">
+            <i class="fa-solid fa-paper-plane text-rose-500"></i> MAILING CRM DATA PELANGGAN
+          </h2>
+          <div class="overflow-x-auto border border-zinc-800 rounded-lg bg-black">
+            <table class="w-full text-left text-xs">
+              <thead class="bg-zinc-950 text-zinc-400 border-b border-zinc-800 uppercase font-black">
+                <tr>
+                  <th class="p-3">Pelanggan</th>
+                  <th class="p-3">Kontak</th>
+                  <th class="p-3">Sepatu</th>
+                  <th class="p-3 text-center">Aksi WA Web</th>
+                </tr>
+              </thead>
+              <tbody id="tbl-crm-body" class="divide-y divide-zinc-900 font-mono">
+                <tr><td colspan="4" class="p-4 text-center text-zinc-600">Loading Data Pelanggan...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
 
   <script>
-    // MASUKKAN URL WEB APP APPS SCRIPT ANDA DI SINI
-    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyc2CdMTbSkCXwS-gqivoARf2jLFjs6cto9vnVj2O4KJ6T4yNrf049SpkWlh1uQy0zHEg/exec";
+    const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwr-lhf3U71zERXAFl2BtIncRtadHqL3ysawisLZWDHJwWgX50K1DGn6Ejtn1QBHKlhCQ/exec"; 
 
-    let dbPelanggan = [];
-    let dbTreatment = [];
-    let selectedCustomer = null;
-    let tempTable = [];
+    let globalData = { crews: [], treatments: [], pelanggan: [], stats: {} };
+    let batchItems = [];
+    let selectedCust = null;
+    let base64Photo = "";
 
-    window.onload = async () => {
-      if(SCRIPT_URL === "https://script.google.com/macros/s/AKfycbyc2CdMTbSkCXwS-gqivoARf2jLFjs6cto9vnVj2O4KJ6T4yNrf049SpkWlh1uQy0zHEg/execA") {
-        alert("Harap masukkan SCRIPT_URL Apps Script Anda pada file index.html terlebih dahulu.");
-        return;
-      }
-      const res = await fetch(`${SCRIPT_URL}?action=getInitialData`);
-      const data = await res.json();
-      if(data.status === "success") {
-        dbPelanggan = data.pelanggan;
-        dbTreatment = data.treatment;
-      }
+    window.onload = function() {
+      document.getElementById('cust-tanggal').valueAsDate = new Date();
+      loadAllData();
     };
 
-    // Autocomplete Pelanggan
-    const custInput = document.getElementById("custNama");
-    const suggestBox = document.getElementById("suggestBox");
+    function switchTab(tabName) {
+      ['customer', 'invoice', 'dashboard', 'crm'].forEach(t => {
+        document.getElementById(`page-${t}`).classList.add('hidden');
+        document.getElementById(`tab-${t}`).className = "tab-btn px-4 py-2 rounded-lg text-xs font-black text-zinc-400 hover:text-white flex items-center gap-2";
+      });
+      document.getElementById(`page-${tabName}`).classList.remove('hidden');
+      document.getElementById(`tab-${tabName}`).className = "tab-btn active px-4 py-2 rounded-lg text-xs font-black flex items-center gap-2";
+    }
 
-    custInput.addEventListener("input", () => {
-      const val = custInput.value.toLowerCase();
-      suggestBox.innerHTML = "";
-      if(!val) return suggestBox.style.display = "none";
+    async function callServer(action, payload = null) {
+      if (typeof google !== 'undefined' && google.script && google.script.run) {
+        return new Promise((resolve, reject) => {
+          if (action === 'getInitialData') {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).getInitialData();
+          } else if (action === 'saveCustomer') {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).saveCustomerData(payload);
+          } else if (action === 'submitInvoice') {
+            google.script.run.withSuccessHandler(resolve).withFailureHandler(reject).processInvoice(payload);
+          }
+        });
+      } else {
+        const url = SCRIPT_URL || window.location.href;
+        const options = {
+          method: 'POST',
+          body: JSON.stringify({ action: action, payload: payload })
+        };
+        const res = await fetch(url, options);
+        return await res.json();
+      }
+    }
 
-      const filtered = dbPelanggan.filter(p => p.nama.toLowerCase().includes(val));
+    async function loadAllData() {
+      try {
+        const res = await callServer('getInitialData');
+        if (res.status === 'success') {
+          globalData = res;
+          
+          const crewSelect = document.getElementById('cust-crew');
+          crewSelect.innerHTML = '<option value="">-- PILIH CREW --</option>';
+          res.crews.forEach(c => { crewSelect.innerHTML += `<option value="${c}">${c}</option>`; });
+
+          document.getElementById('dash-total-cust').innerText = res.stats.totalPelanggan;
+          document.getElementById('dash-total-faktur').innerText = res.stats.totalFaktur;
+          document.getElementById('dash-total-omset').innerText = 'Rp ' + Number(res.stats.totalOmset).toLocaleString('id-ID');
+
+          renderCustomerTrackingTable();
+          renderCRMTable();
+        }
+      } catch (err) {
+        console.error("Gagal memuat data:", err);
+      }
+    }
+
+    function previewCustomerImage(e) {
+      const file = e.target.files[0];
+      if (file) {
+        const reader = new FileReader();
+        reader.onload = function(evt) {
+          document.getElementById('img-preview').src = evt.target.result;
+          base64Photo = evt.target.result;
+        };
+        reader.readAsDataURL(file);
+      }
+    }
+
+    async function handleCustomerSubmit(e) {
+      e.preventDefault();
+      const btn = document.getElementById('btn-save-cust');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> MENYIMPAN...`;
+
+      const payload = {
+        crew: document.getElementById('cust-crew').value,
+        tanggal: document.getElementById('cust-tanggal').value,
+        nama: document.getElementById('cust-nama').value,
+        kontak: document.getElementById('cust-kontak').value,
+        brand: document.getElementById('cust-brand').value,
+        type: document.getElementById('cust-type').value,
+        size: document.getElementById('cust-size').value,
+        fotoBase64: base64Photo
+      };
+
+      try {
+        const res = await callServer('saveCustomer', payload);
+        if (res.status === 'success') {
+          alert("Pelanggan Berhasil Disimpan! ID: " + res.id);
+          document.getElementById('form-customer').reset();
+          document.getElementById('img-preview').src = "https://via.placeholder.com/400x400/050505/333333?text=NO+IMAGE+PREVIEW";
+          base64Photo = "";
+          loadAllData();
+        }
+      } catch (err) {
+        alert("Gagal menyimpan data pelanggan.");
+      }
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-floppy-disk"></i> SIMPAN DATA PELANGGAN`;
+    }
+
+    function handleCustSearch() {
+      const val = document.getElementById('inv-cust-search').value.toLowerCase();
+      const box = document.getElementById('inv-cust-suggestions');
+      box.innerHTML = "";
+      if (!val) return box.classList.add('hidden');
+
+      const filtered = globalData.pelanggan.filter(p => p.nama.toLowerCase().includes(val));
       filtered.forEach(p => {
-        const div = document.createElement("div");
+        const div = document.createElement('div');
         div.innerText = `${p.nama} (${p.brand} - ${p.type})`;
         div.onclick = () => selectPelanggan(p);
-        suggestBox.appendChild(div);
+        box.appendChild(div);
       });
-      suggestBox.style.display = filtered.length ? "block" : "none";
-    });
+      box.classList.toggle('hidden', filtered.length === 0);
+    }
 
     function selectPelanggan(p) {
-      selectedCustomer = p;
-      custInput.value = p.nama;
-      document.getElementById("custCrew").value = p.crew;
-      document.getElementById("custTanggal").value = p.tanggalMasuk;
-      document.getElementById("custKontak").value = p.kontak;
-      document.getElementById("custBrand").value = p.brand;
-      document.getElementById("custType").value = p.type;
-      document.getElementById("custSize").value = p.size;
-      
-      // Update Spotlight
-      const spotlightBox = document.getElementById("spotlightBox");
-      if(p.linkFoto) {
+      selectedCust = p;
+      document.getElementById('inv-cust-search').value = p.nama;
+      document.getElementById('inv-cust-id').innerText = p.idPelanggan;
+      document.getElementById('inv-crew').innerText = p.crew;
+      document.getElementById('inv-tgl').innerText = p.tanggalMasuk;
+      document.getElementById('inv-kontak').innerText = p.kontak;
+      document.getElementById('inv-brand-type').innerText = `${p.brand} / ${p.type}`;
+      document.getElementById('inv-size').innerText = p.size;
+      document.getElementById('inv-cust-suggestions').classList.add('hidden');
+
+      const spotlightImg = document.getElementById('inv-spotlight-img');
+      if (p.linkFoto) {
         let directUrl = p.linkFoto;
-        if(p.linkFoto.includes("drive.google.com")) {
+        if (p.linkFoto.includes("drive.google.com")) {
           const match = p.linkFoto.match(/[-\w]{25,}/);
-          if(match) directUrl = `https://lh3.googleusercontent.com/d/${match[0]}`;
+          if (match) directUrl = `https://lh3.googleusercontent.com/d/${match[0]}`;
         }
-        spotlightBox.innerHTML = `<img src="${directUrl}" alt="Customer Photo">`;
+        spotlightImg.src = directUrl;
       } else {
-        spotlightBox.innerHTML = `<span style="color: var(--text-muted);">Foto Tidak Tersedia</span>`;
+        spotlightImg.src = "https://via.placeholder.com/400x400/050505/333333?text=FOTO+TIDAK+ADA";
       }
-      suggestBox.style.display = "none";
     }
 
-    // Autocomplete Treatment
-    const treatInput = document.getElementById("itemTreatment");
-    const treatSuggestBox = document.getElementById("treatmentSuggestBox");
+    function handleTreatmentSearch() {
+      const val = document.getElementById('inv-treatment').value.toLowerCase();
+      const box = document.getElementById('inv-treatment-suggestions');
+      box.innerHTML = "";
+      if (!val) return box.classList.add('hidden');
 
-    treatInput.addEventListener("input", () => {
-      const val = treatInput.value.toLowerCase();
-      treatSuggestBox.innerHTML = "";
-      if(!val) return treatSuggestBox.style.display = "none";
-
-      const filtered = dbTreatment.filter(t => t.nama.toLowerCase().includes(val));
+      const filtered = globalData.treatments.filter(t => t.nama.toLowerCase().includes(val));
       filtered.forEach(t => {
-        const div = document.createElement("div");
-        div.innerText = `${t.nama} - Rp ${t.harga.toLocaleString()}`;
+        const div = document.createElement('div');
+        div.innerText = `${t.nama} - Rp ${t.harga.toLocaleString('id-ID')}`;
         div.onclick = () => {
-          treatInput.value = t.nama;
-          document.getElementById("itemHarga").value = t.harga;
-          treatSuggestBox.style.display = "none";
+          document.getElementById('inv-treatment').value = t.nama;
+          document.getElementById('inv-harga').value = t.harga;
+          box.classList.add('hidden');
         };
-        treatSuggestBox.appendChild(div);
+        box.appendChild(div);
       });
-      treatSuggestBox.style.display = filtered.length ? "block" : "none";
-    });
+      box.classList.toggle('hidden', filtered.length === 0);
+    }
 
-    function addItemToTable() {
-      const treatment = treatInput.value;
-      const harga = Number(document.getElementById("itemHarga").value) || 0;
-      const diskonSatuan = Number(document.getElementById("itemDiskon").value) || 0;
+    function addItemToBatch() {
+      const treatment = document.getElementById('inv-treatment').value;
+      const harga = Number(document.getElementById('inv-harga').value) || 0;
+      const diskonSatuan = Number(document.getElementById('inv-diskon-satuan').value) || 0;
 
-      if(!treatment) return alert("Isi nama treatment!");
+      if (!treatment) return alert("Pilih / isi nama treatment terlebih dahulu!");
 
       const total = Math.max(0, harga - diskonSatuan);
-      tempTable.push({ treatment, harga, diskonSatuan, total });
-      
-      // Reset input item
-      treatInput.value = "";
-      document.getElementById("itemHarga").value = 0;
-      document.getElementById("itemDiskon").value = 0;
+      batchItems.push({ treatment, harga, diskonSatuan, total });
 
-      renderTable();
+      document.getElementById('inv-treatment').value = "";
+      document.getElementById('inv-harga').value = "0";
+      document.getElementById('inv-diskon-satuan').value = "0";
+
+      renderBatchTable();
     }
 
-    function renderTable() {
-      const tbody = document.getElementById("tableBody");
+    function renderBatchTable() {
+      const tbody = document.getElementById('tbl-batch-body');
       tbody.innerHTML = "";
-      tempTable.forEach((item, idx) => {
+      if (batchItems.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="5" class="p-4 text-center text-zinc-600 uppercase">Belum Ada Item Ditambahkan</td></tr>';
+        calculateTotal();
+        return;
+      }
+
+      batchItems.forEach((item, idx) => {
         tbody.innerHTML += `
           <tr>
-            <td><input type="text" value="${item.treatment}" onchange="updateItem(${idx}, 'treatment', this.value)" style="padding:4px;"></td>
-            <td><input type="number" value="${item.harga}" onchange="updateItem(${idx}, 'harga', this.value)" style="padding:4px; width:80px;"></td>
-            <td><input type="number" value="${item.diskonSatuan}" onchange="updateItem(${idx}, 'diskonSatuan', this.value)" style="padding:4px; width:80px;"></td>
-            <td>Rp ${item.total.toLocaleString()}</td>
-            <td><button class="btn-del" onclick="deleteItem(${idx})">X</button></td>
+            <td class="p-3 font-bold">${item.treatment}</td>
+            <td class="p-3 text-right">Rp ${item.harga.toLocaleString('id-ID')}</td>
+            <td class="p-3 text-right text-rose-500">Rp ${item.diskonSatuan.toLocaleString('id-ID')}</td>
+            <td class="p-3 text-right font-bold text-white">Rp ${item.total.toLocaleString('id-ID')}</td>
+            <td class="p-3 text-center">
+              <button onclick="removeBatchItem(${idx})" class="text-zinc-500 hover:text-rose-500 px-2 py-1"><i class="fa-solid fa-trash-can"></i></button>
+            </td>
           </tr>
         `;
       });
-      calculateGrandTotal();
+      calculateTotal();
     }
 
-    function updateItem(idx, key, value) {
-      if(key === 'harga' || key === 'diskonSatuan') {
-        tempTable[idx][key] = Number(value) || 0;
-        tempTable[idx].total = Math.max(0, tempTable[idx].harga - tempTable[idx].diskonSatuan);
-      } else {
-        tempTable[idx][key] = value;
-      }
-      renderTable();
+    function removeBatchItem(index) {
+      batchItems.splice(index, 1);
+      renderBatchTable();
     }
 
-    function deleteItem(idx) {
-      tempTable.splice(idx, 1);
-      renderTable();
+    function calculateTotal() {
+      let subtotalSum = batchItems.reduce((acc, curr) => acc + curr.total, 0);
+      let diskonTambahan = Number(document.getElementById('inv-diskon-tambahan').value) || 0;
+      let grandTotal = Math.max(0, subtotalSum - diskonTambahan);
+      document.getElementById('lbl-total-akhir').innerText = 'Rp ' + grandTotal.toLocaleString('id-ID');
+      return grandTotal;
     }
 
-    function calculateGrandTotal() {
-      const subtotal = tempTable.reduce((acc, curr) => acc + curr.total, 0);
-      const diskonTambahan = Number(document.getElementById("diskonTambahan").value) || 0;
-      const grandTotal = Math.max(0, subtotal - diskonTambahan);
-      document.getElementById("grandTotalText").innerText = grandTotal.toLocaleString();
-    }
+    async function submitInvoice() {
+      if (!selectedCust) return alert("Pilih pelanggan terlebih dahulu!");
+      if (batchItems.length === 0) return alert("Tambahkan minimal 1 item treatment!");
 
-    async function submitAndGeneratePDF() {
-      if(!selectedCustomer) return alert("Pilih pelanggan terlebih dahulu!");
-      if(tempTable.length === 0) return alert("Masukkan minimal 1 item/treatment!");
+      const btn = document.getElementById('btn-submit-inv');
+      btn.disabled = true;
+      btn.innerHTML = `<i class="fa-solid fa-spinner fa-spin"></i> GENERATING INVOICE PDF...`;
 
       const payload = {
-        action: "submitInvoice",
-        payload: {
-          customer: selectedCustomer,
-          items: tempTable,
-          diskonTambahan: Number(document.getElementById("diskonTambahan").value) || 0
-        }
+        customer: selectedCust,
+        items: batchItems,
+        diskonTambahan: Number(document.getElementById('inv-diskon-tambahan').value) || 0,
+        logoDriveId: document.getElementById('inv-logo-id').value.trim()
       };
 
-      alert("Memproses Faktur & Generate PDF... Mohon tunggu.");
-
       try {
-        const res = await fetch(SCRIPT_URL, {
-          method: "POST",
-          body: JSON.stringify(payload)
-        });
-        const result = await res.json();
-        
-        if(result.status === "success") {
-          alert(`Berhasil! ID Faktur: ${result.fakturId}`);
-          window.open(result.pdfUrl, '_blank');
-          location.reload();
-        } else {
-          alert("Gagal: " + result.message);
+        const res = await callServer('submitInvoice', payload);
+        if (res.status === 'success') {
+          alert(`Faktur ${res.fakturId} Berhasil Dibuat! PDF Akan Diunduh Secara Otomatis.`);
+          
+          window.open(res.pdfUrl, '_blank');
+          
+          const downloadAnchor = document.createElement('a');
+          downloadAnchor.href = res.pdfDownloadUrl;
+          downloadAnchor.target = '_blank';
+          downloadAnchor.download = `INVOICE_${res.fakturId}.pdf`;
+          document.body.appendChild(downloadAnchor);
+          downloadAnchor.click();
+          document.body.removeChild(downloadAnchor);
+
+          batchItems = [];
+          renderBatchTable();
+          loadAllData();
         }
-      } catch (e) {
-        alert("Terjadi kesalahan koneksi!");
+      } catch (err) {
+        alert("Gagal memproses faktur.");
       }
+
+      btn.disabled = false;
+      btn.innerHTML = `<i class="fa-solid fa-print"></i> SIMPAN, GENERATE & AUTO DOWNLOAD PDF`;
+    }
+
+    function renderCustomerTrackingTable() {
+      const tbody = document.getElementById('tbl-cust-body');
+      tbody.innerHTML = "";
+      if (globalData.pelanggan.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
+        return;
+      }
+
+      globalData.pelanggan.forEach(c => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-zinc-900/50">
+            <td class="p-3 font-bold text-rose-500">${c.idPelanggan}</td>
+            <td class="p-3">${c.tanggalMasuk}</td>
+            <td class="p-3 font-bold">${c.nama}</td>
+            <td class="p-3">${c.kontak}</td>
+            <td class="p-3">${c.brand} ${c.type} (${c.size})</td>
+            <td class="p-3">${c.crew}</td>
+            <td class="p-3 text-center">
+              ${c.linkFoto ? `<a href="${c.linkFoto}" target="_blank" class="text-[10px] bg-zinc-800 hover:bg-rose-600 hover:text-white text-zinc-300 font-black px-2.5 py-1 rounded transition uppercase">Lihat Drive</a>` : '-'}
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function renderCRMTable() {
+      const tbody = document.getElementById('tbl-crm-body');
+      tbody.innerHTML = "";
+      if (globalData.pelanggan.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="4" class="p-4 text-center text-zinc-600">Belum ada data pelanggan</td></tr>';
+        return;
+      }
+
+      globalData.pelanggan.forEach(c => {
+        tbody.innerHTML += `
+          <tr class="hover:bg-zinc-900/50">
+            <td class="p-3 font-bold text-white">${c.nama}</td>
+            <td class="p-3">${c.kontak}</td>
+            <td class="p-3">${c.brand} ${c.type}</td>
+            <td class="p-3 text-center">
+              <button onclick="sendWA('${c.nama}', '${c.kontak}', '${c.brand}', '${c.type}')" class="bg-emerald-600 hover:bg-emerald-500 text-white text-[10px] font-black px-3 py-1.5 rounded-lg flex items-center gap-1.5 mx-auto shadow-[0_0_10px_rgba(16,185,129,0.3)]">
+                <i class="fa-brands fa-whatsapp"></i> KIRIM WA
+              </button>
+            </td>
+          </tr>
+        `;
+      });
+    }
+
+    function sendWA(nama, kontak, brand, type) {
+      let tpl = document.getElementById('crm-template').value;
+      tpl = tpl.replace(/{NAMA}/g, nama)
+               .replace(/{BRAND}/g, brand)
+               .replace(/{TYPE}/g, type);
+
+      let cleanNum = kontak.replace(/[^0-9]/g, '');
+      if (cleanNum.startsWith('0')) cleanNum = '62' + cleanNum.slice(1);
+
+      window.open(`https://web.whatsapp.com/send?phone=${cleanNum}&text=${encodeURIComponent(tpl)}`, '_blank');
     }
   </script>
 </body>
